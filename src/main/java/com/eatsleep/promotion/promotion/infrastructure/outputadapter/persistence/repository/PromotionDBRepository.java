@@ -10,4 +10,6 @@ import java.util.UUID;
 @Repository
 public interface PromotionDBRepository extends JpaRepository<PromotionDBEntity, UUID> {
 
+    List<PromotionDBEntity> findAllByCinemaId(UUID cinemaId);
+
 }

@@ -10,9 +10,12 @@ CREATE TABLE promotion.promotion (
     target_type promotion.promotion_target_type NOT NULL,
     target_id UUID NOT NULL,
     discount_percentage NUMERIC(5,2) NOT NULL CHECK (discount_percentage >= 0 AND discount_percentage <= 100),
-    isActive BOOLEAN NOT NULL DEFAULT true,
+    is_active BOOLEAN NOT NULL DEFAULT true,
     start_date DATE NOT NULL,
     end_date DATE NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP
 );
+
+ALTER TABLE promotion.promotion ADD COLUMN title VARCHAR(20) NOT NULL;
+ALTER TABLE promotion.promotion ADD COLUMN description VARCHAR(250) NOT NULL;

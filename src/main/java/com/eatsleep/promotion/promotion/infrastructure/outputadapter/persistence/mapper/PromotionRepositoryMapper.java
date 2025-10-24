@@ -8,12 +8,39 @@ import org.springframework.stereotype.Component;
 public class PromotionRepositoryMapper {
 
     public PromotionDBEntity toDBEntity(PromotionDomainEntity domainEntity) {
-        return null;
+        if (domainEntity == null) {
+            return null;
+        }
 
+        return PromotionDBEntity.builder()
+                .cinemaId(domainEntity.getCinemaId())
+                .title(domainEntity.getTitle())
+                .description(domainEntity.getDescription())
+                .discountPercentage(domainEntity.getDiscountPercentage())
+                .targetId(domainEntity.getTargetId())
+                .targetType(domainEntity.getTargetType())
+                .startDate(domainEntity.getStartDate())
+                .endDate(domainEntity.getEndDate())
+                .isActive(domainEntity.isActive())
+                .build();
     }
 
     public PromotionDomainEntity toDomainEntity(PromotionDBEntity dbEntity) {
-        return null;
+        if (dbEntity == null) {
+            return null;
+        }
+        return new PromotionDomainEntity(
+                dbEntity.getId(),
+                dbEntity.getCinemaId(),
+                dbEntity.getTitle(),
+                dbEntity.getDescription(),
+                dbEntity.getDiscountPercentage(),
+                dbEntity.getTargetId(),
+                dbEntity.getTargetType(),
+                dbEntity.isActive(),
+                dbEntity.getStartDate(),
+                dbEntity.getEndDate()
+        );
     }
 
 }
