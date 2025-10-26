@@ -22,6 +22,6 @@ public class CreatingPromotionUseCase implements CreatingPromotionInputPort {
     public void createPromotion(CreatePromotionCase promotion) {
         PromotionDomainEntity domainEntity = promotion.toDomainEntity();
         creatingPromotionOutputPort.save(domainEntity);
-        notificationNewPromotionEventPort.notifyNewPromotion(domainEntity);
+       notificationNewPromotionEventPort.notifyNewPromotion(domainEntity);
     }
 }
