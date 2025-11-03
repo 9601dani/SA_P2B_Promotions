@@ -2,6 +2,7 @@ package com.eatsleep.promotion.promotion.infrastructure.inputadapter.rest;
 
 import com.eatsleep.promotion.common.infrastructure.annotation.WebAdapter;
 import com.eatsleep.promotion.promotion.application.ports.input.CreatingPromotionInputPort;
+import com.eatsleep.promotion.promotion.application.ports.input.FindPromotionByIdInputPort;
 import com.eatsleep.promotion.promotion.application.ports.input.UpdatingPromotionInputPort;
 import com.eatsleep.promotion.promotion.application.ports.output.DeletePromotionByIdOutputPort;
 import com.eatsleep.promotion.promotion.application.ports.output.FindingAllPromotionsByCinemaIdOutputPort;
@@ -33,6 +34,7 @@ public class PromotionControllerAdapter {
     private final FindingPromotionByTargetIdOutputPort findingPromotionByTargetIdOutputPort;
     private final UpdatingPromotionInputPort updatingPromotionInputPort;
     private final DeletePromotionByIdOutputPort deletePromotionByIdOutputPort;
+    private final FindPromotionByIdInputPort findPromotionByIdInputPort;
     private final PromotionResMapper mapper;
 
     @PostMapping
@@ -59,6 +61,12 @@ public class PromotionControllerAdapter {
                 .map(mapper::toResponseDto)
                 .toList();
         return ResponseEntity.ok(promotions);
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<PromotionResponseDto> getPromotionById(@PathVariable UUID id) {
+        var promotion = findPromotionByIdInputPort.findPromotionById(id);
+        return ResponseEntity.ok(mapper.toResponseDto(promotion));
     }
 
     @PutMapping("/{promotionId}")
