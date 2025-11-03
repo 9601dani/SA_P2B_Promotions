@@ -75,7 +75,7 @@ public class PromotionDomainEntity {
     private void validate(){
 
         if (discountPercentage == null || discountPercentage.compareTo(BigDecimal.ZERO) <= 0) {
-            throw new InvalidPropertyEntityDomain("El precio debe ser mayor a cero");
+            throw new InvalidPropertyEntityDomain("El descuento debe ser mayor a cero");
         }
 
         if (this.title == null || this.title.length() <= 3) {
