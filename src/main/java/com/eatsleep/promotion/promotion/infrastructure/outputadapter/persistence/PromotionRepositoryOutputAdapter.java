@@ -17,7 +17,8 @@ import java.util.UUID;
 @PersistenceAdapter
 @RequiredArgsConstructor
 public class PromotionRepositoryOutputAdapter implements CreatingPromotionOutputPort, FindingAllPromotionsByCinemaIdOutputPort,
-        DeletePromotionByIdOutputPort, FindPromotionByIdOutputPort, UpdatingPromotionOutputPort {
+        DeletePromotionByIdOutputPort, FindPromotionByIdOutputPort, UpdatingPromotionOutputPort,
+        FindingPromotionByTargetIdOutputPort{
 
     private final PromotionRepositoryMapper mapper;
     private final PromotionDBRepository repository;
@@ -61,5 +62,12 @@ public class PromotionRepositoryOutputAdapter implements CreatingPromotionOutput
         findPromotion.setDiscountPercentage(domainEntity.getDiscountPercentage());
 
         repository.save(findPromotion);
+    }
+
+    @Override
+    public List<PromotionDomainEntity> findPromotionByTargetId(UUID targetId) {
+        return repository.findAllByTargetId(targetId).stream()
+                .map(mapper::toDomainEntity)
+                .toList();
     }
 }

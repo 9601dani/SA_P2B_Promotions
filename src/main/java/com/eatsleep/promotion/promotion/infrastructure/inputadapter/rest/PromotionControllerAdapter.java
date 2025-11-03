@@ -5,6 +5,7 @@ import com.eatsleep.promotion.promotion.application.ports.input.CreatingPromotio
 import com.eatsleep.promotion.promotion.application.ports.input.UpdatingPromotionInputPort;
 import com.eatsleep.promotion.promotion.application.ports.output.DeletePromotionByIdOutputPort;
 import com.eatsleep.promotion.promotion.application.ports.output.FindingAllPromotionsByCinemaIdOutputPort;
+import com.eatsleep.promotion.promotion.application.ports.output.FindingPromotionByTargetIdOutputPort;
 import com.eatsleep.promotion.promotion.application.usecase.create.CreatePromotionCase;
 import com.eatsleep.promotion.promotion.application.usecase.update.UpdatePromotionCaseDto;
 import com.eatsleep.promotion.promotion.infrastructure.inputadapter.dto.CreatePromotionRequestDto;
@@ -29,6 +30,7 @@ public class PromotionControllerAdapter {
 
     private final CreatingPromotionInputPort creatingPromotionInputPort;
     private final FindingAllPromotionsByCinemaIdOutputPort findingAllPromotionsByCinemaIdOutputPort;
+    private final FindingPromotionByTargetIdOutputPort findingPromotionByTargetIdOutputPort;
     private final UpdatingPromotionInputPort updatingPromotionInputPort;
     private final DeletePromotionByIdOutputPort deletePromotionByIdOutputPort;
     private final PromotionResMapper mapper;
@@ -44,6 +46,15 @@ public class PromotionControllerAdapter {
     @GetMapping("/cinema/{cinemaId}")
     public ResponseEntity<List<PromotionResponseDto>> getPromotionsByCinemaId(@PathVariable UUID cinemaId) {
         List<PromotionResponseDto> promotions = findingAllPromotionsByCinemaIdOutputPort.listAllPromotionsByCinemaId(cinemaId).
+                stream()
+                .map(mapper::toResponseDto)
+                .toList();
+        return ResponseEntity.ok(promotions);
+    }
+
+    @GetMapping("/target/{targetId}")
+    public ResponseEntity<List<PromotionResponseDto>> getPromotionsByTargetId(@PathVariable UUID targetId) {
+        List<PromotionResponseDto> promotions = findingPromotionByTargetIdOutputPort.findPromotionByTargetId(targetId).
                 stream()
                 .map(mapper::toResponseDto)
                 .toList();

@@ -12,4 +12,6 @@ public interface PromotionDBRepository extends JpaRepository<PromotionDBEntity, 
 
     List<PromotionDBEntity> findAllByCinemaId(UUID cinemaId);
 
+    List<PromotionDBEntity> findAllByTargetId(UUID targetId);
+
 }
